@@ -1,0 +1,47 @@
+# Sample invoicing configuration. All values are fake. Tests and demos use this file.
+me:
+  name: "Pat Example"
+  address_lines: ["1 Main St", "Anytown, ST 00000"]
+  phone: "555-0100"
+  email: "pat@example.com"
+  tax_id_note: "Tax ID: on file"
+
+categories:              # order = output order; names are always written plural
+  - name: Meetings
+    aliases: [Meeting]
+  - name: Discussions
+    aliases: [Discussion]
+  - name: Analyses
+    aliases: [Analysis]
+
+clients:
+  acme:
+    name: "Acme Example"
+    active: true
+    cadence: monthly                # monthly | pay_periods
+    layout: direct                  # direct | agency
+    pdf_folder: "Acme Example"
+    file_label: "ACME"               # -> "2026-12-01 - ACME Invoice.pdf"
+    number_start: 1                 # used only when no numbered invoice exists yet
+    for_line: "Project work for Acme Example for month of {period_month}."
+  beta:
+    name: "Beta Example"
+    active: true
+    cadence: pay_periods
+    layout: agency
+    pdf_folder: "Beta Agency"
+    file_label: "BETA"
+    number_start: 1
+    for_line: "Data Engineer/Architect functions for Beta Example"
+    bill_to:
+      name: "Example Staffing Agency, LLC"
+      address_lines: ["2 Main St", "Anytown, ST 00000"]
+  gamma:
+    name: "Gamma Example"
+    active: false
+    cadence: monthly
+    layout: direct
+    pdf_folder: "Gamma Example"
+    file_label: "Gamma Example"
+    number_start: 1
+    for_line: "Work for Gamma Example for month of {period_month}."

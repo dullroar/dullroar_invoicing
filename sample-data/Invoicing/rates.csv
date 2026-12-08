@@ -1,0 +1,5 @@
+client,effective_from,hourly_rate
+acme,2025-06-01,170.00
+acme,2026-07-01,190.00
+beta,2026-08-01,180.00
+gamma,2025-01-01,180.00

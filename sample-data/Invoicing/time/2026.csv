@@ -1,0 +1,14 @@
+id,date,client,hours,description,invoice_id
+a2b3c4d5,2026-06-30,acme,3.0,Meetings: Sample kickoff. Analyses: Sample table A.,
+e6f7g8h9,2026-07-01,acme,2.5,Discussions: Sample load plan.,
+j2k3m4n5,2026-08-11,beta,2.0,Meetings: Sample standup.,n7w4hq2c
+p6q7r8s9,2026-08-12,beta,3.5,Analyses: Sample ticket 1001.,n7w4hq2c
+t2u3v4w5,2026-08-25,beta,4.0,Meetings: Sample review. Analyses: Sample ticket 1002.,p3x8km5d
+x6y7z8a9,2026-09-01,beta,2.0,Discussions: Sample data model.,p3x8km5d
+b3c4d5e6,2026-11-03,acme,4.0,Analyses: Sample report B.,
+f7g8h9j2,2026-11-10,acme,1.5,Meetings: Sample status.,
+k4m5n6p7,2026-11-16,beta,3.0,Analyses: Sample ticket 1003.,
+q8r9s2t3,2026-11-17,beta,1.5,Meetings: Sample planning.,
+u4v5w6x7,2026-11-17,beta,2.0,"Analyses: Sample ticket 1004, sample column C.",
+y8z9a2b3,2026-11-18,acme,2.0,Discussions: Sample schedule. Analyses: Sample table D.,
+c5d6e7f8,2026-11-24,beta,2.5,Meetings: Sample standup. Discussions: Sample backlog.,

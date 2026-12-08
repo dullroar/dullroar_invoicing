@@ -1,0 +1,11 @@
+Date,Description,Hours,Amount,Month
+8/11/2026,Meeting: Sample standup.,2,$360.00,2026-08
+8/12/2026,Analysis: Sample ticket 1001.,3,$540.00,2026-08
+8/25/2026,Meeting: Sample review. Analysis: Sample ticket 1002.,4,$720.00,2026-08
+9/1/2026,Discussion: Sample data model.,2,$360.00,2026-09
+9/14/2026,Meeting: Sample planning. Analysis: Sample ticket 2001.,2.5,$450.00,2026-09
+9/29/2026,Discussion: Sample model.,1,$190.00,2026-09
+9/20/2026,"Analyses: Sample columns E, F.",1.50,$270.00,2026-09
+11/16/2026,Analysis: Sample ticket 1003.,3,$540.00,2026-11
+,,,,
+,Total,19,"$3,430.00",
