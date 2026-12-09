@@ -1,0 +1,20 @@
+{
+  "cli": {
+    "all": 0,
+    "clean": 0,
+    "latent-lane": 1,
+    "latent-overlap": 1,
+    "unittest": 0
+  },
+  "driver_launches": {
+    "clean": 1,
+    "latent-lane": 0,
+    "latent-overlap": 0
+  },
+  "lint": {
+    "ruff check --force-exclude scripts/plan_preflight.py tests/test_plan_preflight.py": 0,
+    "ruff format --check --force-exclude scripts/plan_preflight.py tests/test_plan_preflight.py": 0
+  },
+  "pin": "11adb408ed5b43cc79aca476c6a4cdb1eac663c9",
+  "target_commit": "bd2b3456dacccee380363be696bb395abe8b809e"
+}

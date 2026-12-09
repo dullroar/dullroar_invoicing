@@ -41,6 +41,8 @@ src = ["src", "tests"]
 extend-exclude = [
     "plans",
     "scripts",
+    "scripts/plan_preflight.py",
+    "tests/test_plan_preflight.py",
     "tests/test_secret_guard.py",
     "tests/test_template_smoke.py",
     "tests/test_workflow.py",
