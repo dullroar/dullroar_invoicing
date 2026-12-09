@@ -1,0 +1,9 @@
+{
+  "base_sha": "b798802f5e10f2ee9f42dd9127180dc04e4d37a3",
+  "checker_before": null,
+  "pin": "11adb408ed5b43cc79aca476c6a4cdb1eac663c9",
+  "project_check": "scripts/check_context.py",
+  "workflows": [
+    ".github/workflows/context.yml"
+  ]
+}
