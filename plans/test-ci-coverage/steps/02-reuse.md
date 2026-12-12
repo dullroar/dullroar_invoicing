@@ -1,6 +1,6 @@
 ---
 id: 02-reuse
-status: pending
+status: done
 depends_on: [01-baseline]
 touches:
   - "plans/test-ci-coverage/records/assertions.md"
@@ -14,7 +14,7 @@ touches:
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
-evidence: ""
+evidence: "Committed synthetic YAML fixture parsed once per module with independent deep copies. Focused fixture reads/parses 40 to 1, product parses 47 on both; 53 focused tests passed, warm process median 0.35 to 0.30 seconds. Scratch nested isolation and fresh validation passed, Ruff/context/preflight pass. All test bodies and assertions retained."
 ---
 
 # Reuse metadata and consolidate equivalent assertions

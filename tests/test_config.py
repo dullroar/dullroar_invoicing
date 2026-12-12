@@ -16,10 +16,16 @@ REQUIRED_CLIENT_KEYS = ["name", "cadence", "layout", "pdf_folder", "file_label",
 TEXT = "Meetings: Data strategy."
 
 
+@pytest.fixture(scope="module")
+def _raw_seed():
+    """Read the synthetic sample once for this test module."""
+    return yaml.safe_load(SAMPLE.read_text(encoding="utf-8"))
+
+
 @pytest.fixture
-def raw():
-    """The sample config as plain data. A test changes it and loads it again."""
-    return copy.deepcopy(yaml.safe_load(SAMPLE.read_text(encoding="utf-8")))
+def raw(_raw_seed):
+    """Give each test an independent copy of the sample config."""
+    return copy.deepcopy(_raw_seed)
 
 
 def load(tmp_path, data) -> Config:
