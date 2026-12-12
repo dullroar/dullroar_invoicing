@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Exact 302fd9c: three full pytest runs preserved 673 IDs, 672 passes, one plan-history skip and 80 subtests. Separate unittest discovered 43 with one skip. Lint, context and preflight passed. Hosted context baseline and controls-report verified. Profile found 40 raw YAML fixture parses with an estimated 46 ms focused setup savings, while DuckDB views depend on private mutable test roots."
 ---
 
 # Measure the complete current gate
