@@ -1,15 +1,7 @@
-# Independent review record
+# Review decision record
 
-## Scope and status
+One fresh read-only Terra review compared baseline `302fd9c9139b2be59ad565326fd9a3a09f8e6147` with fixed head `da416227187e788f5b22c2c72dc7f57ba5301278`. The reviewer examined the complete patch, goal, requirements, repository and review rules, fixture callers, measurements, assertion ownership and maintenance guidance. The reviewer had only the fixed snapshot and synthetic test evidence.
 
-Review is pending. The baseline is commit `302fd9c9139b2be59ad565326fd9a3a09f8e6147`. The step 02 implementation head is `b11410abf1196dc0f05a479c8519af93a2f1ba38`. The operator will freeze the step 03 candidate and provide its exact head and diff to a fresh read-only reviewer without publication credentials. Include repository rules, the goal, specification, steps, baseline and reuse evidence. Review the full candidate against the baseline, including test fixture isolation, validation and assertion ownership, gate semantics, and the new guidance. Inspect any relevant untracked files if the supplied snapshot includes them.
+The reviewer found no material implementation issues. The operator accepts module-scoped reuse of the committed synthetic sample. Existing tests still receive independent deep copies, serialize changed input in temporary files, and call the product validator. All test bodies, assertions and workflow files were retained. No repair or further review round was required.
 
-## Decision and findings
-
-- Decision: pending independent review.
-- Verified findings: none recorded yet. This is not a finding of no defects.
-- Repairs and decisions: none yet.
-- Unresolved items: review, candidate full-gate comparison and exact hosted candidate evidence remain pending.
-- Checks skipped by reviewer: not yet known. The reviewer must report scope, checks, skips and residual risk.
-
-Record each material finding with its invariant, location, reproducible evidence, impact, smallest repair and verification. Carry accepted decisions forward through bounded review rounds. Record the fixed head and the result for each round before closing this review.
+The read-only review did not rerun the timing, isolation probe, tests or hosted checks. The probe is scratch evidence, and the fixture seed represents one stable module snapshot. Paired full local gates and the exact hosted candidate are verified in [step 04](../steps/04-verify.md).
