@@ -1,13 +1,13 @@
 ---
 id: 04-verify
-status: pending
+status: done
 depends_on: [03-guidance]
 touches:
   - "plans/test-ci-coverage/records/verification.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/verification.md && python3 scripts/plan_preflight.py --all && git diff --check && python3 -m unittest discover -s tests"
 requirements: [R4]
-evidence: ""
+evidence: "Three paired full local checks passed with identical 673 IDs, 672 passes, one plan-history skip and 80 subtests; separate unittest 43 with same skip. Ruff/context/preflight pass. Exact PR #3 checkout ad94c5c passed context, both secret scans and controls-report. No full-gate speedup established; fixture setup saved 39 YAML parses."
 ---
 
 # Prove coverage and pipeline parity

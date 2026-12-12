@@ -10,7 +10,7 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `main`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/context.yml](../../.github/workflows/context.yml) runs on pull_request, push, workflow_dispatch with jobs context. Entry points include `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`, `python3 scripts/plan_preflight.py --all`.
+- [.github/workflows/context.yml](../../../.github/workflows/context.yml) runs on pull_request, push, workflow_dispatch with jobs context. Entry points include `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`, `python3 scripts/plan_preflight.py --all`.
 
 Time fixture assembly and config decoding in `tests/conftest.py`, `tests/test_config.py`, `tests/test_db.py` and `tests/test_store.py`. Trace repeat rate, period and customer fixture data through CLI and business logic. Seed one immutable database or data image when measurement warrants it and copy it before mutations.
 

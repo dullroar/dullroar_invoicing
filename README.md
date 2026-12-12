@@ -276,6 +276,10 @@ python3 scripts/build_indexes.py   # rebuild the generated indexes
 python3 scripts/check_context.py   # run all context checks
 ```
 
+## Acknowledgement
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
+
 ## License
 
 Proprietary. All rights reserved. See [LICENSE](./LICENSE).
