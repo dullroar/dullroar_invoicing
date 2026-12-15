@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -9,9 +9,9 @@ touches:
 lane: none
 requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && grep -q '^ids-equal: yes$' plans/test-levels/records/audit.md && grep -q '^## Gap$' plans/test-levels/records/audit.md && grep -Eq '^gap-tests: [0-9]+$' plans/test-levels/records/audit.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T16:45:18Z"
+evidence: gate passed 2026-12-15 at tree 0c80d2a65408 (driver-verified)
 ---
 
 # Audit the base state, the test IDs and the hosted-CI gap
@@ -44,4 +44,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Audit command: `python3 -I <runner>/plans/test-scheduling/pilot/audit.py --target . --suite-cmd "uv run pytest -v" --ids pytest-verbose --out <scratch>/audit.md`. The README documents `uv run pytest -q`; `-v` is added, because pytest prints IDs only with `-v`.
+- First audit failed on all three runs: `test_template_smoke.py::FreshCopyTest` found a stale `plans/AGENTS.md`. `python3 scripts/build_indexes.py` fixed it (commit cf34025). The second audit passed: 673 IDs, equal hash in 3 runs, median 20.5 s.
+- Gap: hosted `context.yml` runs no test, so `gap-tests: 673`.
+- Skipped: direct `uv run pytest` calls in Bash were denied; the audit tool ran the suite. `mkdir` outside the worktree was denied; the audit used its default temporary scratch.
