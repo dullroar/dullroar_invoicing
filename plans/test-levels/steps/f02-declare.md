@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: done
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
@@ -11,9 +11,9 @@ touches:
 lane: none
 requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && (grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md || (grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^gap-tests: [0-9]+$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T16:47:18Z"
+evidence: gate passed 2026-12-15 at tree ee93c292c073 (driver-verified)
 ---
 
 # Declare the full level and check the head
@@ -51,4 +51,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Runner commit: `866c80f162ca8697a345dbeb5933a33c8434e8ce`.
+- Commands run: validator (`levels: ok`), full check (`CHECK PASSED`, 20.9 s), IDs compare (exit 0, 673 before, 678 after, five new parity IDs), evidence status (`verdict fresh`), `python3 tests/test_levels_parity.py` (5 tests, 1 skip), `python3 scripts/build_indexes.py --check`.
+- Skipped: workflow parity comparison, because the one hosted workflow runs no test. No CI job was added. The owner decides.
+- Details: `plans/test-levels/records/declare.md`.
