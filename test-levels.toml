@@ -2,5 +2,5 @@ schema_version = 1
 
 [levels.full]
 commands = ["uv run pytest -v"]
-timeout_minutes = 62
+timeout_minutes = 10
 ids = "pytest-verbose"

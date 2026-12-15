@@ -51,4 +51,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Runner commit: `866c80f162ca8697a345dbeb5933a33c8434e8ce`.
+- Commands run: validator (`levels: ok`), full check (`CHECK PASSED`, 20.9 s), IDs compare (exit 0, 673 before, 678 after, five new parity IDs), evidence status (`verdict fresh`), `python3 tests/test_levels_parity.py` (5 tests, 1 skip), `python3 scripts/build_indexes.py --check`.
+- Skipped: workflow parity comparison, because the one hosted workflow runs no test. No CI job was added. The owner decides.
+- Details: `plans/test-levels/records/declare.md`.
