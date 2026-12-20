@@ -36,6 +36,7 @@ out/
 .DS_Store
 Thumbs.db
 desktop.ini
+Invoicing.lnk
 
 # Editors
 .idea/
