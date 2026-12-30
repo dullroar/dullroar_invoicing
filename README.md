@@ -31,7 +31,10 @@ The data is in one folder that a cloud client syncs (for example OneDrive or Goo
    uv run inv init --data-root <data_root>
    ```
 
-   This command writes `settings.yaml` in the configuration folder of the user on this machine. That file is not synced. If `<data_root>/Invoicing/` does not exist, the command makes it, with a `config.yaml` template and empty CSV files. If it exists, the command does not change it.
+   This command writes `settings.yaml` in the user configuration folder on this machine.
+   It also creates any missing folders and files under `<data_root>/Invoicing/`.
+   These include a `config.yaml` template and CSV files with headers, including
+   the time file for the current year. It leaves existing data files intact.
 5. On the first machine only: edit `<data_root>/Invoicing/config.yaml`. See [Configuration reference](#configuration-reference). Add the rates to `rates.csv`.
 6. Do a check:
 
@@ -152,9 +155,12 @@ inv gui
 - `inv void` makes the entries of the invoice unbilled again.
 - `inv doctor --merge-conflicts` merges the conflict copies that a sync client made.
 - `inv backup` zips `config.yaml` and all CSV files into `<data_root>/Invoicing/backups/`. The app keeps the newest 20 backups.
-- Only one instance of the app can write at a time. If another instance has the lock, a command that writes stops. Use `--force` only when you are sure that the other instance does not run.
+- Use one writer at a time. The GUI takes a lock. CLI commands that change
+  time entries or invoices check for a recent lock but do not take one.
+  They ignore locks at least 12 hours old. Wait for sync to finish before
+  switching machines. Use `--force` only after you confirm the other instance has stopped.
 - The exit code is not zero when a command fails. Each message is one line.
-- `uv run inv COMMAND --help` shows the options of a command. If a command prints `not implemented yet`, that part of the plan is not complete.
+- `uv run inv COMMAND --help` shows the options of a command.
 
 ## Configuration reference
 
